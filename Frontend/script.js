@@ -2027,12 +2027,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 window.addEventListener("load", () => {
   if (typeof io !== "undefined") {
-    window.globalSocket = io("http://localhost:5000", {
-      transports: ["websocket"],
-      upgrade: false,
+    const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    const socketUrl = isLocal ? "http://localhost:5000" : window.location.origin;
+    window.globalSocket = io(socketUrl, {
+      transports: ["polling", "websocket"],
+      upgrade: true,
       reconnection: true,
       reconnectionDelay: 1000,
-      reconnectionAttempts: Infinity,
+      reconnectionAttempts: 10,
     });
   }
   initGlobalSocket();

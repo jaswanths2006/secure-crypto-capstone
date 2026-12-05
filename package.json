@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "description": "Secure IoT Device Authentication Using Lightweight Cryptography",
   "scripts": {
+    "build": "echo build ready",
     "start": "python Backend/app.py",
-    "dev": "python Backend/app.py",
-    "backend": "python Backend/app.py"
+    "dev": "python Backend/app.py"
   },
   "author": "",
   "license": "MIT"

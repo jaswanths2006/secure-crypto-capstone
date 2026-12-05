@@ -1,9 +1,10 @@
 # SQLite database configuration and schema setup for SIOTDA backend
 import sqlite3
 import os
+import tempfile
 
 if os.environ.get("VERCEL"):
-    DB_PATH = "/tmp/iot_security.db"
+    DB_PATH = os.path.join(tempfile.gettempdir(), "iot_security.db")
 else:
     DB_PATH = os.path.join(os.path.dirname(__file__), "iot_security.db")
 

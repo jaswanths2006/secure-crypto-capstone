@@ -31,6 +31,11 @@ def _broadcast_log():
 
 
 
+#  GET /api/
+@bp.route("/")
+def api_root():
+    return jsonify({"status": "operational", "message": "SIOTDA API is running"})
+
 #  GET /api/stats
 @bp.route("/stats")
 def get_stats():
